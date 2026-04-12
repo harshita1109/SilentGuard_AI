@@ -18,10 +18,18 @@ jobs:
         with:
           python-version: 3.11
 
+      - name: Cache pip packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('backend/requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
       - name: Install dependencies
         run: |
-          pip install -r backend/requirements.txt
-          pip install pre-commit pytest ruff
+          pip install --timeout 1000 --retries 5 -r backend/requirements.txt
+          pip install --timeout 1000 --retries 5 pre-commit pytest ruff
 
       - name: Run pre-commit
         run: pre-commit run --all-files
