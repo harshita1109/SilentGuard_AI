@@ -9,6 +9,6 @@ select = ["E", "F", "I"]
 quote-style = "double"
 
 [tool.pytest.ini_options]
-testpaths = ["backend/tests"]
+testpaths = ["tests/unit"]
 pythonpath = ["."]
 asyncio_mode = "auto"
